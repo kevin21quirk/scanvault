@@ -8,6 +8,10 @@ export default function ClientRecords() {
         eyebrow: "Specialised Solutions",
         title: "Client Records Management",
         tagline: "Secure, organised management of sensitive client information with enterprise-level protection.",
+        heroImage: "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1600&auto=format&fit=crop&q=80",
+        bandImage: "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=1600&auto=format&fit=crop&q=80",
+        bandStat: "GDPR",
+        bandLabel: "DATA PROTECTION COMPLIANT",
         introHeading: "Secure Client Information Management",
         introParagraphs: [
           "Protect your clients' sensitive information with our secure document management system. We handle contracts, correspondence, project files, and all client-related documentation with the highest security standards.",

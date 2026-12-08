@@ -86,3 +86,57 @@
     animation-iteration-count: 1 !important;
   }
 }
+
+@keyframes kenburns {
+  0%   { transform: scale(1.05) translate(0%, 0%); }
+  100% { transform: scale(1.18) translate(-1.5%, -2%); }
+}
+
+.animate-kenburns {
+  animation: kenburns 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes kenburns-slow {
+  0%   { transform: scale(1.02) translate(0%, 0%); }
+  100% { transform: scale(1.12) translate(1.5%, 1%); }
+}
+
+.animate-kenburns-slow {
+  animation: kenburns-slow 30s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes scan-horizontal {
+  0%   { left: -10%; opacity: 0; }
+  8%   { opacity: 1; }
+  92%  { opacity: 1; }
+  100% { left: 105%; opacity: 0; }
+}
+
+.animate-scan-horizontal {
+  animation: scan-horizontal 5s linear infinite;
+}
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0px); }
+  50%      { transform: translateY(-14px); }
+}
+
+.animate-float {
+  animation: float-y 6s ease-in-out infinite;
+}
+
+.animate-float-delay {
+  animation: float-y 7s ease-in-out 1.5s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-kenburns,
+  .animate-kenburns-slow,
+  .animate-scan-horizontal,
+  .animate-float,
+  .animate-float-delay {
+    animation: none !important;
+  }
+}

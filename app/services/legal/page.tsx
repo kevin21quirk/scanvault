@@ -8,6 +8,10 @@ export default function Legal() {
         eyebrow: "Industries",
         title: "Legal Document Solutions",
         tagline: "Secure document management for law firms, legal departments, and court systems.",
+        heroImage: "https://images.unsplash.com/photo-1479142506502-19b3a3b7ff33?w=1600&auto=format&fit=crop&q=80",
+        bandImage: "https://images.unsplash.com/photo-1505664194779-8beaceb93744?w=1600&auto=format&fit=crop&q=80",
+        bandStat: "24/7",
+        bandLabel: "ACCESS TO CASE FILES",
         introHeading: "Legal Document Management",
         introParagraphs: [
           "Specialised solutions for the legal industry. We handle case files, contracts, court documents, and legal correspondence with the highest security and confidentiality standards.",

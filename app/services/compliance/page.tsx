@@ -8,6 +8,10 @@ export default function Compliance() {
         eyebrow: "Specialised Solutions",
         title: "Compliance Solutions",
         tagline: "Ensure regulatory compliance with our comprehensive document management and retention solutions.",
+        heroImage: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1600&auto=format&fit=crop&q=80",
+        bandImage: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1600&auto=format&fit=crop&q=80",
+        bandStat: "GDPR",
+        bandLabel: "HIPAA · SOX · ISO READY",
         introHeading: "Regulatory Compliance Management",
         introParagraphs: [
           "Navigate complex regulatory requirements with confidence. Our compliance solutions ensure your document management meets all industry standards including GDPR, HIPAA, SOX, and more.",

@@ -8,6 +8,10 @@ export default function DocumentArchiving() {
         eyebrow: "Document Services",
         title: "Document Archiving Services",
         tagline: "Secure, organised, and compliant document archiving solutions for businesses of all sizes.",
+        heroImage: "https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1600&auto=format&fit=crop&q=80",
+        bandImage: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=1600&auto=format&fit=crop&q=80",
+        bandStat: "24/7",
+        bandLabel: "MONITORED SECURE STORAGE",
         introHeading: "Professional Document Archiving",
         introParagraphs: [
           "Our document archiving services provide secure, long-term storage solutions for your important business records. We ensure compliance with industry regulations while making your archived documents easily accessible when needed.",

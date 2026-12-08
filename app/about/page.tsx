@@ -12,36 +12,41 @@ export default function About() {
   return (
     <div className="flex flex-col" style={{ background: "#05060b" }}>
       {/* ── Hero ── */}
-      <section className="relative min-h-[520px] flex items-center overflow-hidden">
+      <section className="relative min-h-[600px] flex items-center overflow-hidden">
+        <div className="absolute inset-0 overflow-hidden">
+          <img
+            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1600&auto=format&fit=crop&q=80"
+            alt="ScanVault team"
+            className="animate-kenburns w-full h-full object-cover"
+          />
+        </div>
+        <div className="absolute inset-0" style={{ background: "linear-gradient(to bottom, rgba(5,6,11,0.82) 0%, rgba(5,6,11,0.55) 45%, rgba(5,6,11,0.95) 100%)" }} />
+        <div className="absolute inset-0" style={{ background: "radial-gradient(ellipse at 30% 40%, rgba(220,38,38,0.18), transparent 60%)" }} />
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
             backgroundImage:
-              "linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)",
+              "linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px)",
             backgroundSize: "56px 56px",
           }}
         />
         <div
-          className="absolute top-0 left-1/2 -translate-x-1/2 pointer-events-none"
-          style={{ width: "900px", height: "420px", background: "radial-gradient(ellipse, rgba(220,38,38,0.22) 0%, transparent 65%)" }}
-        />
-        <div
           className="animate-scan-vertical absolute left-0 right-0 h-px z-10 pointer-events-none"
-          style={{ background: "linear-gradient(to right, transparent 5%, rgba(220,38,38,0.5) 50%, transparent 95%)" }}
+          style={{ background: "linear-gradient(to right, transparent 5%, rgba(220,38,38,0.6) 50%, transparent 95%)" }}
         />
 
         <div className="container mx-auto px-4 relative z-10 py-24">
           <div className="max-w-3xl mx-auto text-center">
-            <p className="text-sm font-semibold uppercase text-scanvault-red mb-6" style={{ letterSpacing: "0.3em", animation: "film-caption 0.7s ease both" }}>
+            <p className="text-sm font-semibold uppercase text-scanvault-red mb-6" style={{ letterSpacing: "0.3em", animation: "film-caption 0.7s ease both", textShadow: "0 2px 12px rgba(0,0,0,0.8)" }}>
               About ScanVault
             </p>
-            <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight" style={{ animation: "film-caption 0.7s ease 0.1s both" }}>
+            <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight" style={{ animation: "film-caption 0.7s ease 0.1s both", textShadow: "0 4px 24px rgba(0,0,0,0.8)" }}>
               Paper out.<br />
               <span className="bg-clip-text text-transparent bg-gradient-to-r from-red-300 via-red-400 to-scanvault-red">
                 Intelligence in.
               </span>
             </h1>
-            <p className="text-lg md:text-xl text-gray-400 leading-relaxed" style={{ animation: "film-caption 0.7s ease 0.2s both" }}>
+            <p className="text-lg md:text-xl text-gray-200 leading-relaxed" style={{ animation: "film-caption 0.7s ease 0.2s both", textShadow: "0 2px 12px rgba(0,0,0,0.8)" }}>
               Leading the way in professional document digitalisation and archiving solutions since our inception.
             </p>
           </div>
@@ -72,6 +77,35 @@ export default function About() {
               <p className="text-gray-400 text-lg leading-relaxed">
                 Our expertise lies not just in digitalisation, but in creating organised, workflow-oriented systems that make information retrieval effortless. With state-of-the-art technology and a commitment to security and compliance, we've become the trusted partner for organisations looking to modernise their archiving processes.
               </p>
+            </div>
+
+            {/* Photo collage */}
+            <div className="grid grid-cols-3 gap-4 mt-16">
+              {[
+                { src: "https://images.unsplash.com/photo-1556761175-b413da4baf72?w=800&auto=format&fit=crop&q=80", alt: "Team collaboration" },
+                { src: "https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=800&auto=format&fit=crop&q=80", alt: "Document archive" },
+                { src: "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=800&auto=format&fit=crop&q=80", alt: "Scanning technology" },
+              ].map((img, i) => (
+                <div
+                  key={img.alt}
+                  className="group relative overflow-hidden rounded-2xl h-52 md:h-64"
+                  style={{
+                    border: "1px solid rgba(255,255,255,0.1)",
+                    transform: i === 1 ? "translateY(16px)" : "none",
+                  }}
+                >
+                  <img
+                    src={img.src}
+                    alt={img.alt}
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                  />
+                  <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(5,6,11,0.55), transparent 60%)" }} />
+                  <div
+                    className="absolute top-0 left-0 right-0 h-[2px] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-700"
+                    style={{ background: "linear-gradient(to right, #DC2626, transparent)" }}
+                  />
+                </div>
+              ))}
             </div>
 
             {/* Stats strip */}

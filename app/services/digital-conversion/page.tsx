@@ -8,6 +8,10 @@ export default function DigitalConversion() {
         eyebrow: "Document Services",
         title: "Digital Conversion Services",
         tagline: "Convert all your legacy formats into modern, accessible digital files with our expert conversion services.",
+        heroImage: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1600&auto=format&fit=crop&q=80",
+        bandImage: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1600&auto=format&fit=crop&q=80",
+        bandStat: "99.9%",
+        bandLabel: "QUALITY-CHECKED CONVERSIONS",
         introHeading: "Complete Digital Conversion",
         introParagraphs: [
           "Transform outdated formats into modern digital files. We handle microfiche, microfilm, blueprints, large-format documents, and legacy electronic formats with precision and care.",

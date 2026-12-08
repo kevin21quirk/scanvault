@@ -8,6 +8,10 @@ export default function Finance() {
         eyebrow: "Industries",
         title: "Finance Industry Solutions",
         tagline: "Secure document management for banks, financial institutions, and investment firms.",
+        heroImage: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1600&auto=format&fit=crop&q=80",
+        bandImage: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1600&auto=format&fit=crop&q=80",
+        bandStat: "SOX",
+        bandLabel: "COMPLIANCE READY",
         introHeading: "Financial Document Management",
         introParagraphs: [
           "Specialised solutions for the financial services industry. We handle loan documents, account records, compliance documentation, and all financial paperwork with bank-level security.",

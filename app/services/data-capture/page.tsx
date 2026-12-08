@@ -8,6 +8,10 @@ export default function DataCapture() {
         eyebrow: "Document Services",
         title: "Data Capture Services",
         tagline: "Extract, validate, and structure data from your documents with intelligent data capture technology.",
+        heroImage: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1600&auto=format&fit=crop&q=80",
+        bandImage: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=1600&auto=format&fit=crop&q=80",
+        bandStat: "99.9%",
+        bandLabel: "EXTRACTION ACCURACY",
         introHeading: "Intelligent Data Capture",
         introParagraphs: [
           "Our advanced data capture services use AI and machine learning to automatically extract key information from your documents. Transform unstructured data into actionable business intelligence.",

@@ -8,6 +8,10 @@ export default function Government() {
         eyebrow: "Industries",
         title: "Government Document Solutions",
         tagline: "Secure, compliant document management for government agencies and public sector organisations.",
+        heroImage: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1600&auto=format&fit=crop&q=80",
+        bandImage: "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=1600&auto=format&fit=crop&q=80",
+        bandStat: "FOIA",
+        bandLabel: "COMPLIANT WORKFLOWS",
         introHeading: "Government Document Management",
         introParagraphs: [
           "Specialised solutions for government agencies and public sector organisations. We understand the unique requirements of public records management, FOIA compliance, and government security standards.",

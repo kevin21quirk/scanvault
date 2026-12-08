@@ -8,6 +8,10 @@ export default function Healthcare() {
         eyebrow: "Industries",
         title: "Healthcare Document Solutions",
         tagline: "HIPAA-compliant document management for healthcare providers, hospitals, and medical practices.",
+        heroImage: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1600&auto=format&fit=crop&q=80",
+        bandImage: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=1600&auto=format&fit=crop&q=80",
+        bandStat: "HIPAA",
+        bandLabel: "PRIVACY COMPLIANT",
         introHeading: "Healthcare Document Management",
         introParagraphs: [
           "Specialised document management solutions for the healthcare industry. We understand the unique challenges of managing patient records, medical charts, and healthcare documentation while maintaining strict HIPAA compliance.",
