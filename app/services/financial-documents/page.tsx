@@ -12,6 +12,8 @@ export default function FinancialDocuments() {
         bandImage: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1600&auto=format&fit=crop&q=80",
         bandStat: "24/7",
         bandLabel: "SECURE ACCESS TO RECORDS",
+        scene: "index",
+        sceneCaption: "Invoice data extracted and indexed automatically",
         introHeading: "Financial Records Digitalisation",
         introParagraphs: [
           "Transform your financial document management with our specialised services. We handle invoices, receipts, bank statements, tax records, and all accounting documentation with the highest security standards.",

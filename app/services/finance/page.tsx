@@ -12,6 +12,8 @@ export default function Finance() {
         bandImage: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1600&auto=format&fit=crop&q=80",
         bandStat: "SOX",
         bandLabel: "COMPLIANCE READY",
+        scene: "deliver",
+        sceneCaption: "Bank-level encrypted delivery",
         introHeading: "Financial Document Management",
         introParagraphs: [
           "Specialised solutions for the financial services industry. We handle loan documents, account records, compliance documentation, and all financial paperwork with bank-level security.",

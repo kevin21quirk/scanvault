@@ -12,6 +12,8 @@ export default function HRRecords() {
         bandImage: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1600&auto=format&fit=crop&q=80",
         bandStat: "GDPR",
         bandLabel: "COMPLIANT BY DESIGN",
+        scene: "deliver",
+        sceneCaption: "Secure delivery into your HR systems",
         introHeading: "Professional HR Document Management",
         introParagraphs: [
           "Streamline your HR operations with our comprehensive records management solution. From employee files to contracts, performance reviews to training records, we digitalise and organise everything.",

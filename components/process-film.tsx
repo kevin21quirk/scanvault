@@ -73,7 +73,7 @@ function ArchiveBox({ x, y }: { x: number; y: number }) {
   );
 }
 
-function CollectScene() {
+export function CollectScene() {
   return (
     <g>
       <line x1={40} y1={372} x2={760} y2={372} stroke={FAINT} strokeWidth={2} />
@@ -101,7 +101,7 @@ function CollectScene() {
   );
 }
 
-function PrepareScene() {
+export function PrepareScene() {
   return (
     <g>
       <g style={anim("film-from", 4.2, 0.8, { "--fx": "-200px", "--fo": 0 })}>
@@ -127,7 +127,7 @@ function PrepareScene() {
   );
 }
 
-function ScanScene() {
+export function ScanScene() {
   return (
     <g>
       <line x1={40} y1={300} x2={760} y2={300} stroke={LINE} strokeWidth={3} strokeDasharray="16 16" style={{ animation: "film-dash 0.8s linear infinite" }} />
@@ -153,7 +153,7 @@ function ScanScene() {
   );
 }
 
-function IndexScene() {
+export function IndexScene() {
   const fields = [
     { y: 92, w: 150, label: "Name", value: "J. Smith" },
     { y: 180, w: 120, label: "Reference", value: "HR-00421" },
@@ -193,7 +193,7 @@ function IndexScene() {
   );
 }
 
-function DeliverScene() {
+export function DeliverScene() {
   const routes = [
     { d: "M470 205 C525 205 525 100 580 100", y: 84, label: "SharePoint" },
     { d: "M470 205 H580", y: 189, label: "Your cloud storage" },
@@ -227,7 +227,7 @@ function DeliverScene() {
   );
 }
 
-function ShredScene() {
+export function ShredScene() {
   return (
     <g>
       {[0.5, 2].map((d) => (

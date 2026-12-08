@@ -2,6 +2,9 @@ import Link from "next/link";
 import { Target, Eye, Award, Users, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 import { ParallaxImage } from "@/components/parallax-image";
+import { CountUp } from "@/components/count-up";
+import { MarqueeStrip } from "@/components/marquee-strip";
+import { VideoHeroBackground } from "@/components/video-hero";
 
 const VALUES = [
   { icon: Target, title: "Precision", desc: "Every document is handled with meticulous attention to detail and accuracy." },
@@ -15,13 +18,7 @@ export default function About() {
     <div className="flex flex-col" style={{ background: "#05060b" }}>
       {/* ── Full-bleed cinematic hero ── */}
       <section className="relative min-h-[92vh] flex items-end overflow-hidden">
-        <div className="absolute inset-0 overflow-hidden">
-          <img
-            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1600&auto=format&fit=crop&q=80"
-            alt="ScanVault team"
-            className="animate-kenburns w-full h-full object-cover"
-          />
-        </div>
+        <VideoHeroBackground />
         <div
           className="absolute inset-0"
           style={{
@@ -128,7 +125,7 @@ export default function About() {
                   ["24/7", "Secure access"],
                 ].map(([num, label], i) => (
                   <div key={label} className={i > 0 ? "border-l border-white/10 pl-8" : ""}>
-                    <div className="text-3xl md:text-5xl font-bold text-white mb-2 tracking-tight">{num}</div>
+                    <div className="text-3xl md:text-5xl font-bold text-white mb-2 tracking-tight"><CountUp value={num} /></div>
                     <div className="text-xs md:text-sm text-gray-500 uppercase" style={{ letterSpacing: "0.15em" }}>{label}</div>
                   </div>
                 ))}
@@ -159,6 +156,9 @@ export default function About() {
           </Reveal>
         </div>
       </ParallaxImage>
+
+      {/* ── Marquee strip ── */}
+      <MarqueeStrip items={["Precision", "Transparency", "Excellence", "Partnership", "Security", "Compliance", "Accuracy", "Trust"]} />
 
       {/* ── Values — editorial numbered triptych+ ── */}
       <section className="relative py-28 md:py-36 overflow-hidden" style={{ background: "#07080f" }}>

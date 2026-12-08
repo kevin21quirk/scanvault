@@ -3,6 +3,9 @@ import { ArrowRight } from "lucide-react";
 import { ServiceIndex, IndexGroup } from "@/components/service-index";
 import { Reveal } from "@/components/reveal";
 import { ParallaxImage } from "@/components/parallax-image";
+import { VideoHeroBackground } from "@/components/video-hero";
+import { ProcessFilm } from "@/components/process-film";
+import { MarqueeStrip } from "@/components/marquee-strip";
 
 const U = "https://images.unsplash.com/";
 const Q = "?w=1200&auto=format&fit=crop&q=80";
@@ -47,15 +50,9 @@ const PROCESS = [
 export default function Services() {
   return (
     <div className="flex flex-col" style={{ background: "#05060b" }}>
-      {/* ── Full-bleed cinematic hero ── */}
+      {/* ── Full-bleed video hero ── */}
       <section className="relative min-h-[92vh] flex items-end overflow-hidden">
-        <div className="absolute inset-0 overflow-hidden">
-          <img
-            src="https://images.unsplash.com/photo-1568992687947-868a62a9f521?w=1600&auto=format&fit=crop&q=80"
-            alt=""
-            className="animate-kenburns w-full h-full object-cover"
-          />
-        </div>
+        <VideoHeroBackground />
         <div
           className="absolute inset-0"
           style={{
@@ -92,6 +89,9 @@ export default function Services() {
         </div>
       </section>
 
+      {/* ── Marquee strip ── */}
+      <MarqueeStrip />
+
       {/* ── Service index — hover rows with sticky image preview ── */}
       <section className="relative py-24 md:py-32">
         <div className="container mx-auto px-4">
@@ -100,6 +100,9 @@ export default function Services() {
           </div>
         </div>
       </section>
+
+      {/* ── Animated process film ── */}
+      <ProcessFilm />
 
       {/* ── Parallax interlude ── */}
       <ParallaxImage

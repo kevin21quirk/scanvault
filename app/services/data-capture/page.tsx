@@ -12,6 +12,8 @@ export default function DataCapture() {
         bandImage: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=1600&auto=format&fit=crop&q=80",
         bandStat: "99.9%",
         bandLabel: "EXTRACTION ACCURACY",
+        scene: "index",
+        sceneCaption: "AI-powered extraction and indexing in action",
         introHeading: "Intelligent Data Capture",
         introParagraphs: [
           "Our advanced data capture services use AI and machine learning to automatically extract key information from your documents. Transform unstructured data into actionable business intelligence.",

@@ -12,6 +12,8 @@ export default function Healthcare() {
         bandImage: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=1600&auto=format&fit=crop&q=80",
         bandStat: "HIPAA",
         bandLabel: "PRIVACY COMPLIANT",
+        scene: "scan",
+        sceneCaption: "Patient records digitised with care",
         introHeading: "Healthcare Document Management",
         introParagraphs: [
           "Specialised document management solutions for the healthcare industry. We understand the unique challenges of managing patient records, medical charts, and healthcare documentation while maintaining strict HIPAA compliance.",

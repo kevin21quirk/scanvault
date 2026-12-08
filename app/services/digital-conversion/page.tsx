@@ -12,6 +12,8 @@ export default function DigitalConversion() {
         bandImage: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1600&auto=format&fit=crop&q=80",
         bandStat: "99.9%",
         bandLabel: "QUALITY-CHECKED CONVERSIONS",
+        scene: "scan",
+        sceneCaption: "Legacy formats converted to modern digital files",
         introHeading: "Complete Digital Conversion",
         introParagraphs: [
           "Transform outdated formats into modern digital files. We handle microfiche, microfilm, blueprints, large-format documents, and legacy electronic formats with precision and care.",

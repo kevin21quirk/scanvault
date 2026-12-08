@@ -12,6 +12,8 @@ export default function DocumentArchiving() {
         bandImage: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=1600&auto=format&fit=crop&q=80",
         bandStat: "24/7",
         bandLabel: "MONITORED SECURE STORAGE",
+        scene: "collect",
+        sceneCaption: "Secure collection with full chain of custody",
         introHeading: "Professional Document Archiving",
         introParagraphs: [
           "Our document archiving services provide secure, long-term storage solutions for your important business records. We ensure compliance with industry regulations while making your archived documents easily accessible when needed.",

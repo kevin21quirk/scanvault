@@ -3,6 +3,8 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 import { ParallaxImage } from "@/components/parallax-image";
+import { ServiceScene, ServiceSceneKind } from "@/components/service-scene";
+import { MarqueeStrip } from "@/components/marquee-strip";
 
 export interface ServicePageData {
   eyebrow: string;
@@ -12,6 +14,8 @@ export interface ServicePageData {
   bandImage: string;
   bandStat: string;
   bandLabel: string;
+  scene: ServiceSceneKind;
+  sceneCaption: string;
   introHeading: string;
   introParagraphs: string[];
   featuresHeading: string;
@@ -141,6 +145,23 @@ export function ServicePageLayout({ data }: { data: ServicePageData }) {
         </div>
       </section>
 
+      {/* ── Animated scene — the process in motion ── */}
+      <section className="relative py-20 overflow-hidden" style={{ background: "#07080f" }}>
+        <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-scanvault-red to-transparent opacity-50" />
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{ background: "radial-gradient(ellipse at 50% 0%, rgba(220,38,38,0.1), transparent 55%)" }}
+        />
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="max-w-4xl mx-auto">
+            <Reveal>
+              <ServiceScene kind={data.scene} caption={data.sceneCaption} />
+            </Reveal>
+          </div>
+        </div>
+        <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-scanvault-red to-transparent opacity-50" />
+      </section>
+
       {/* ── Full-width parallax interlude ── */}
       <ParallaxImage src={data.bandImage} height="70vh" speed={0.22}>
         <div className="absolute inset-0 flex items-center justify-center z-10">
@@ -239,6 +260,9 @@ export function ServicePageLayout({ data }: { data: ServicePageData }) {
         </div>
         <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-scanvault-red to-transparent opacity-50" />
       </section>
+
+      {/* ── Marquee strip ── */}
+      <MarqueeStrip />
 
       {/* ── CTA — big type, minimal ── */}
       <section className="relative py-32 md:py-40 overflow-hidden">

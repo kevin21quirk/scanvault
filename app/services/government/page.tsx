@@ -12,6 +12,8 @@ export default function Government() {
         bandImage: "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=1600&auto=format&fit=crop&q=80",
         bandStat: "FOIA",
         bandLabel: "COMPLIANT WORKFLOWS",
+        scene: "collect",
+        sceneCaption: "Secure public records collection",
         introHeading: "Government Document Management",
         introParagraphs: [
           "Specialised solutions for government agencies and public sector organisations. We understand the unique requirements of public records management, FOIA compliance, and government security standards.",

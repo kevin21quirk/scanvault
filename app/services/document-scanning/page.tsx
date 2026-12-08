@@ -12,6 +12,8 @@ export default function DocumentScanning() {
         bandImage: "https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=1600&auto=format&fit=crop&q=80",
         bandStat: "600 DPI",
         bandLabel: "HIGH-RESOLUTION SCANNING",
+        scene: "scan",
+        sceneCaption: "Paper in — searchable digital files out",
         introHeading: "Professional Document Scanning",
         introParagraphs: [
           "Our state-of-the-art document scanning services convert your physical documents into high-quality digital files. We handle everything from single-page documents to large-scale archiving projects with precision and care.",
