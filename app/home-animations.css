@@ -1,0 +1,88 @@
+.film-box {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.film-progress-fill {
+  transform-origin: left center;
+}
+
+.film-paused .film-stage *,
+.film-paused .film-progress-fill {
+  animation-play-state: paused !important;
+}
+
+@keyframes film-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes film-pop {
+  0%   { opacity: 0; transform: scale(0.3); }
+  70%  { opacity: 1; transform: scale(1.12); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes film-stamp {
+  0%   { opacity: 0; transform: scale(2.4) rotate(-18deg); }
+  60%  { opacity: 1; transform: scale(0.92) rotate(-8deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-8deg); }
+}
+
+@keyframes film-from {
+  from { transform: translate(var(--fx, 0px), var(--fy, 0px)); opacity: var(--fo, 1); }
+  to   { transform: translate(0px, 0px); opacity: 1; }
+}
+
+@keyframes film-to {
+  from { transform: translate(0px, 0px); opacity: 1; }
+  to   { transform: translate(var(--tx, 0px), var(--ty, 0px)); opacity: var(--to, 1); }
+}
+
+@keyframes film-travel {
+  0%   { transform: translate(0px, 0px); opacity: 0; }
+  12%  { opacity: 1; }
+  85%  { opacity: 1; }
+  100% { transform: translate(var(--tx, 0px), var(--ty, 0px)); opacity: 0; }
+}
+
+@keyframes film-draw {
+  from { stroke-dashoffset: 1; }
+  to   { stroke-dashoffset: 0; }
+}
+
+@keyframes film-conveyor {
+  from { transform: translateX(-140px); }
+  to   { transform: translateX(840px); }
+}
+
+@keyframes film-dash {
+  to { stroke-dashoffset: -32; }
+}
+
+@keyframes film-pulse {
+  0%, 100% { opacity: 0.55; }
+  50%      { opacity: 1; }
+}
+
+@keyframes film-straighten {
+  to { transform: rotate(0deg); }
+}
+
+@keyframes film-progress {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+@keyframes film-caption {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .film-stage * {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+  }
+}

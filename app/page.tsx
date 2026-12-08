@@ -8,6 +8,8 @@ import { Label } from "@/components/ui/label";
 import { Shield, Zap, Database, Lock, CheckCircle, ArrowRight, FileArchive, Star, Sparkles, TrendingUp, Cloud, Layers, Trash2, FileCheck, ClipboardCheck, Share2, X, Info, Mail, Phone, Linkedin } from "lucide-react";
 import { useState, useEffect } from "react";
 import MuxPlayer from "@mux/mux-player-react";
+import { ProcessFilm } from "@/components/process-film";
+import { SectorPanels } from "@/components/sector-panels";
 
 export default function Home() {
   const [scrollY, setScrollY] = useState(0);
@@ -295,6 +297,8 @@ export default function Home() {
         </div>
       </section>
 
+      <ProcessFilm />
+
       <section data-sidebar-theme="dark" className="relative py-32 overflow-hidden" style={{background: '#07080f'}}>
         {/* Animated dot grid */}
         <div className="absolute inset-0 pointer-events-none" style={{
@@ -356,108 +360,7 @@ export default function Home() {
         <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-scanvault-red to-transparent"></div>
       </section>
 
-      <section data-sidebar-theme="white" className="relative py-32 bg-gradient-to-b from-white via-gray-50 to-white overflow-hidden">
-        <div className="absolute top-1/4 right-0 w-96 h-96 bg-scanvault-red/5 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-1/4 left-0 w-96 h-96 bg-red-400/5 rounded-full blur-3xl"></div>
-        
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="max-w-6xl mx-auto space-y-32">
-            
-            <div className="grid md:grid-cols-2 gap-16 items-center">
-              <div className="order-2 md:order-1">
-                <div className="inline-flex items-center gap-2 px-4 py-2 bg-red-50 rounded-full mb-6">
-                  <CheckCircle className="h-4 w-4 text-scanvault-red" />
-                  <span className="text-sm font-medium text-scanvault-red">HR Solutions</span>
-                </div>
-                <h3 className="text-4xl font-bold text-scanvault-black mb-6">Human Resources Management</h3>
-                <p className="text-gray-600 text-lg leading-relaxed mb-6">
-                  Digitalise and organise employee files, contracts, and personnel documentation with military-grade security and instant accessibility.
-                </p>
-                <div className="flex items-center gap-4">
-                  <div className="w-16 h-1 bg-gradient-to-r from-scanvault-red to-transparent"></div>
-                  <span className="text-sm text-gray-500">Secure • Compliant • Accessible</span>
-                </div>
-              </div>
-              <div className="order-1 md:order-2">
-                <div className="relative group overflow-hidden rounded-2xl shadow-2xl">
-                  <div className="absolute inset-0 bg-gradient-to-br from-scanvault-red to-red-600 blur-3xl opacity-20"></div>
-                  <img 
-                    src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&auto=format&fit=crop&q=80" 
-                    alt="Human Resources Management"
-                    className="w-full h-full object-cover aspect-square group-hover:scale-110 transition-transform duration-700"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-scanvault-black/60 to-transparent"></div>
-                  <div className="absolute bottom-6 left-6 text-white">
-                    <p className="text-2xl font-bold">HR Management</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="grid md:grid-cols-2 gap-16 items-center">
-              <div>
-                <div className="relative group overflow-hidden rounded-2xl shadow-2xl">
-                  <div className="absolute inset-0 bg-gradient-to-br from-red-600 to-scanvault-red blur-3xl opacity-20"></div>
-                  <img 
-                    src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&auto=format&fit=crop&q=80" 
-                    alt="Administrative Excellence"
-                    className="w-full h-full object-cover aspect-square group-hover:scale-110 transition-transform duration-700"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-scanvault-black/60 to-transparent"></div>
-                  <div className="absolute bottom-6 left-6 text-white">
-                    <p className="text-2xl font-bold">Administrative Excellence</p>
-                  </div>
-                </div>
-              </div>
-              <div>
-                <div className="inline-flex items-center gap-2 px-4 py-2 bg-red-50 rounded-full mb-6">
-                  <CheckCircle className="h-4 w-4 text-scanvault-red" />
-                  <span className="text-sm font-medium text-scanvault-red">Admin Solutions</span>
-                </div>
-                <h3 className="text-4xl font-bold text-scanvault-black mb-6">Administrative Excellence</h3>
-                <p className="text-gray-600 text-lg leading-relaxed mb-6">
-                  Transform policies, procedures, and operational documents into a streamlined digital workflow that enhances efficiency.
-                </p>
-                <div className="flex items-center gap-4">
-                  <div className="w-16 h-1 bg-gradient-to-r from-scanvault-red to-transparent"></div>
-                  <span className="text-sm text-gray-500">Organised • Efficient • Smart</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="grid md:grid-cols-2 gap-16 items-center">
-              <div className="order-2 md:order-1">
-                <div className="inline-flex items-center gap-2 px-4 py-2 bg-red-50 rounded-full mb-6">
-                  <CheckCircle className="h-4 w-4 text-scanvault-red" />
-                  <span className="text-sm font-medium text-scanvault-red">Client Records</span>
-                </div>
-                <h3 className="text-4xl font-bold text-scanvault-black mb-6">Client Data Protection</h3>
-                <p className="text-gray-600 text-lg leading-relaxed mb-6">
-                  Secure management of sensitive client information with enterprise-level encryption and compliance standards.
-                </p>
-                <div className="flex items-center gap-4">
-                  <div className="w-16 h-1 bg-gradient-to-r from-scanvault-red to-transparent"></div>
-                  <span className="text-sm text-gray-500">Protected • Private • Professional</span>
-                </div>
-              </div>
-              <div className="order-1 md:order-2">
-                <div className="relative group overflow-hidden rounded-2xl shadow-2xl">
-                  <div className="absolute inset-0 bg-gradient-to-br from-scanvault-red to-red-700 blur-3xl opacity-20"></div>
-                  <img 
-                    src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=800&auto=format&fit=crop&q=80" 
-                    alt="Client Data Protection"
-                    className="w-full h-full object-cover aspect-square group-hover:scale-110 transition-transform duration-700"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-scanvault-black/60 to-transparent"></div>
-                  <div className="absolute bottom-6 left-6 text-white">
-                    <p className="text-2xl font-bold">Client Records</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <SectorPanels />
 
       {/* Glassmorphism Showcase Section */}
       {(() => {
