@@ -1,182 +1,184 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { FileText, Users, Building, DollarSign, Archive, Workflow } from "lucide-react";
+import Link from "next/link";
+import {
+  Users, Building, FileText, DollarSign, Archive, Workflow,
+  ScanLine, FolderArchive, RefreshCw, Database, Scale, Heart,
+  Landmark, Building2, ArrowRight,
+} from "lucide-react";
+
+const GROUPS = [
+  {
+    label: "Document Services",
+    services: [
+      { href: "/services/document-scanning", icon: ScanLine, title: "Document Scanning", desc: "High-resolution scanning with OCR searchability for every page." },
+      { href: "/services/document-archiving", icon: FolderArchive, title: "Document Archiving", desc: "Secure, compliant long-term storage with instant retrieval." },
+      { href: "/services/digital-conversion", icon: RefreshCw, title: "Digital Conversion", desc: "Microfiche, large format and legacy media converted to modern files." },
+      { href: "/services/data-capture", icon: Database, title: "Data Capture", desc: "AI-powered extraction that turns documents into structured data." },
+    ],
+  },
+  {
+    label: "Specialised Solutions",
+    services: [
+      { href: "/services/hr-records", icon: Users, title: "HR Records Management", desc: "Employee files, contracts and reviews — digitalised and compliant." },
+      { href: "/services/financial-documents", icon: DollarSign, title: "Financial Documents", desc: "Invoices, receipts and accounts with accounting integration." },
+      { href: "/services/client-records", icon: FileText, title: "Client Records", desc: "Sensitive client information protected with enterprise security." },
+      { href: "/services/compliance", icon: Archive, title: "Compliance Solutions", desc: "Retention, audit trails and disposal that keep you compliant." },
+    ],
+  },
+  {
+    label: "Industries",
+    services: [
+      { href: "/services/healthcare", icon: Heart, title: "Healthcare", desc: "Patient records and medical charts with strict privacy compliance." },
+      { href: "/services/legal", icon: Scale, title: "Legal", desc: "Case files, contracts and discovery materials, court-ready." },
+      { href: "/services/finance", icon: Landmark, title: "Finance", desc: "Bank-level security for loans, accounts and investment records." },
+      { href: "/services/government", icon: Building2, title: "Government", desc: "Public sector records with FOIA-compliant workflows." },
+    ],
+  },
+];
+
+const PROCESS = [
+  { step: "01", title: "Consultation", desc: "We assess your needs and design a tailored solution." },
+  { step: "02", title: "Digitalisation", desc: "Secure scanning and processing of your documents." },
+  { step: "03", title: "Organisation", desc: "Intelligent categorisation and workflow setup." },
+  { step: "04", title: "Delivery", desc: "Access your digital archive through our secure portal." },
+];
 
 export default function Services() {
   return (
-    <div className="flex flex-col">
-      <section className="relative min-h-[380px] flex items-center text-white overflow-hidden">
-        <img
-          src="https://images.unsplash.com/photo-1568992687947-868a62a9f521?w=1600&auto=format&fit=crop&q=85"
-          alt="Professional document services"
-          className="absolute inset-0 w-full h-full object-cover"
+    <div className="flex flex-col" style={{ background: "#05060b" }}>
+      {/* ── Hero ── */}
+      <section className="relative min-h-[480px] flex items-center overflow-hidden">
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)",
+            backgroundSize: "56px 56px",
+          }}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-scanvault-black/75 via-scanvault-black/60 to-scanvault-black/80" />
-        <div className="container mx-auto px-4 relative z-10 py-20">
+        <div
+          className="absolute top-0 left-1/2 -translate-x-1/2 pointer-events-none"
+          style={{ width: "900px", height: "420px", background: "radial-gradient(ellipse, rgba(220,38,38,0.22) 0%, transparent 65%)" }}
+        />
+        <div
+          className="animate-scan-vertical absolute left-0 right-0 h-px z-10 pointer-events-none"
+          style={{ background: "linear-gradient(to right, transparent 5%, rgba(220,38,38,0.5) 50%, transparent 95%)" }}
+        />
+
+        <div className="container mx-auto px-4 relative z-10 py-24">
           <div className="max-w-3xl mx-auto text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-6">Our Services</h1>
-            <p className="text-xl text-gray-300">
+            <p className="text-sm font-semibold uppercase text-scanvault-red mb-6" style={{ letterSpacing: "0.3em", animation: "film-caption 0.7s ease both" }}>
+              Our Services
+            </p>
+            <h1 className="text-4xl md:text-6xl font-bold text-white mb-6" style={{ animation: "film-caption 0.7s ease 0.1s both" }}>
+              Everything your archive needs, end to end
+            </h1>
+            <p className="text-lg md:text-xl text-gray-400 leading-relaxed" style={{ animation: "film-caption 0.7s ease 0.2s both" }}>
               Comprehensive digitalisation and archiving solutions tailored to your organisation's needs.
             </p>
           </div>
         </div>
       </section>
 
-      <section className="py-16">
+      {/* ── Service directory ── */}
+      <section className="relative py-20">
         <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
-            <Card className="border-l-4 border-l-scanvault-red">
-              <CardHeader>
-                <Users className="h-12 w-12 text-scanvault-red mb-4" />
-                <CardTitle className="text-2xl">HR Records Management</CardTitle>
-                <CardDescription>Complete digitalisation of human resources documentation</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <ul className="space-y-2 text-gray-600">
-                  <li>• Employee personnel files</li>
-                  <li>• Employment contracts and agreements</li>
-                  <li>• Performance reviews and evaluations</li>
-                  <li>• Training records and certifications</li>
-                  <li>• Payroll documentation</li>
-                  <li>• Compliance and regulatory records</li>
-                </ul>
-              </CardContent>
-            </Card>
+          <div className="max-w-6xl mx-auto space-y-16">
+            {GROUPS.map((group) => (
+              <div key={group.label}>
+                <div className="flex items-center gap-5 mb-8">
+                  <h2 className="text-sm font-bold uppercase text-scanvault-red whitespace-nowrap" style={{ letterSpacing: "0.25em" }}>
+                    {group.label}
+                  </h2>
+                  <div className="h-px flex-1" style={{ background: "linear-gradient(to right, rgba(220,38,38,0.4), transparent)" }} />
+                </div>
 
-            <Card className="border-l-4 border-l-scanvault-red">
-              <CardHeader>
-                <Building className="h-12 w-12 text-scanvault-red mb-4" />
-                <CardTitle className="text-2xl">Administrative Solutions</CardTitle>
-                <CardDescription>Streamline your administrative documentation</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <ul className="space-y-2 text-gray-600">
-                  <li>• Company policies and procedures</li>
-                  <li>• Meeting minutes and agendas</li>
-                  <li>• Correspondence and communications</li>
-                  <li>• Operational manuals</li>
-                  <li>• Contracts and agreements</li>
-                  <li>• Regulatory compliance documents</li>
-                </ul>
-              </CardContent>
-            </Card>
-
-            <Card className="border-l-4 border-l-scanvault-red">
-              <CardHeader>
-                <FileText className="h-12 w-12 text-scanvault-red mb-4" />
-                <CardTitle className="text-2xl">Client & Resident Records</CardTitle>
-                <CardDescription>Secure management of sensitive client information</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <ul className="space-y-2 text-gray-600">
-                  <li>• Client files and case records</li>
-                  <li>• Resident documentation</li>
-                  <li>• Service agreements and contracts</li>
-                  <li>• Medical and care records</li>
-                  <li>• Communication logs</li>
-                  <li>• Assessment and evaluation forms</li>
-                </ul>
-              </CardContent>
-            </Card>
-
-            <Card className="border-l-4 border-l-scanvault-red">
-              <CardHeader>
-                <DollarSign className="h-12 w-12 text-scanvault-red mb-4" />
-                <CardTitle className="text-2xl">Accounts & Financial</CardTitle>
-                <CardDescription>Organised financial document management</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <ul className="space-y-2 text-gray-600">
-                  <li>• Invoices and billing records</li>
-                  <li>• Receipts and expense documentation</li>
-                  <li>• Financial statements</li>
-                  <li>• Tax records and returns</li>
-                  <li>• Purchase orders</li>
-                  <li>• Audit trails and reports</li>
-                </ul>
-              </CardContent>
-            </Card>
-
-            <Card className="border-l-4 border-l-scanvault-red">
-              <CardHeader>
-                <Archive className="h-12 w-12 text-scanvault-red mb-4" />
-                <CardTitle className="text-2xl">Archive Digitalisation</CardTitle>
-                <CardDescription>Transform paper archives into digital assets</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <ul className="space-y-2 text-gray-600">
-                  <li>• High-quality document scanning</li>
-                  <li>• OCR (Optical Character Recognition)</li>
-                  <li>• Metadata tagging and indexing</li>
-                  <li>• Quality assurance and verification</li>
-                  <li>• Secure storage and backup</li>
-                  <li>• Original document handling options</li>
-                </ul>
-              </CardContent>
-            </Card>
-
-            <Card className="border-l-4 border-l-scanvault-red">
-              <CardHeader>
-                <Workflow className="h-12 w-12 text-scanvault-red mb-4" />
-                <CardTitle className="text-2xl">Workflow Orchestration</CardTitle>
-                <CardDescription>Intelligent organisation and retrieval systems</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <ul className="space-y-2 text-gray-600">
-                  <li>• Custom categorisation systems</li>
-                  <li>• Advanced search capabilities</li>
-                  <li>• Access control and permissions</li>
-                  <li>• Integration with existing systems</li>
-                  <li>• Automated workflow processes</li>
-                  <li>• Training and ongoing support</li>
-                </ul>
-              </CardContent>
-            </Card>
+                <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                  {group.services.map((svc) => (
+                    <Link
+                      key={svc.href}
+                      href={svc.href}
+                      className="group relative rounded-2xl p-6 overflow-hidden transition-all duration-500 hover:-translate-y-1"
+                      style={{
+                        background: "linear-gradient(135deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.01) 100%)",
+                        border: "1px solid rgba(255,255,255,0.08)",
+                        boxShadow: "0 4px 24px rgba(0,0,0,0.35)",
+                      }}
+                    >
+                      <div
+                        className="absolute top-0 left-0 right-0 h-[2px] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-700"
+                        style={{ background: "linear-gradient(to right, #DC2626, transparent)" }}
+                      />
+                      <div
+                        className="absolute top-0 right-0 w-24 h-24 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+                        style={{ background: "radial-gradient(circle at top right, rgba(220,38,38,0.15), transparent 70%)" }}
+                      />
+                      <div
+                        className="w-12 h-12 rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300"
+                        style={{ background: "rgba(220,38,38,0.12)", border: "1px solid rgba(220,38,38,0.25)" }}
+                      >
+                        <svc.icon className="h-6 w-6 text-scanvault-red" />
+                      </div>
+                      <h3 className="text-base font-bold text-white mb-2 group-hover:text-scanvault-red transition-colors duration-300">
+                        {svc.title}
+                      </h3>
+                      <p className="text-sm text-gray-500 leading-relaxed mb-4">{svc.desc}</p>
+                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-scanvault-red opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        Explore <ArrowRight className="h-3.5 w-3.5" />
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="py-16 bg-gray-50">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-3xl font-bold text-scanvault-black mb-6">Our Process</h2>
-            <div className="grid md:grid-cols-4 gap-8 mt-12">
-              <div>
-                <div className="bg-scanvault-red text-white rounded-full w-16 h-16 flex items-center justify-center text-2xl font-bold mx-auto mb-4">
-                  1
+      {/* ── Process timeline ── */}
+      <section className="relative py-20 overflow-hidden" style={{ background: "#07080f" }}>
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            backgroundImage: "radial-gradient(circle, rgba(220,38,38,0.12) 1px, transparent 1px)",
+            backgroundSize: "44px 44px",
+          }}
+        />
+        <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-scanvault-red to-transparent opacity-60" />
+        <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-scanvault-red to-transparent opacity-60" />
+
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="text-center mb-14">
+            <p className="text-sm font-semibold uppercase text-scanvault-red mb-4" style={{ letterSpacing: "0.3em" }}>Our Process</p>
+            <h2 className="text-3xl md:text-5xl font-bold text-white">Four steps to a digital archive</h2>
+          </div>
+
+          <div className="grid md:grid-cols-4 gap-8 max-w-5xl mx-auto relative">
+            <div
+              className="absolute top-[34px] left-[12%] right-[12%] h-px hidden md:block"
+              style={{ background: "linear-gradient(to right, transparent, rgba(220,38,38,0.3) 20%, rgba(220,38,38,0.3) 80%, transparent)" }}
+            />
+            {PROCESS.map((p) => (
+              <div key={p.step} className="group text-center relative">
+                <div className="relative inline-flex w-[68px] h-[68px] items-center justify-center mb-5">
+                  <div className="absolute w-[68px] h-[68px] rounded-full border border-scanvault-red/25 animate-neon-pulse" />
+                  <div className="absolute w-12 h-12 rounded-full bg-scanvault-red blur-xl opacity-30 group-hover:opacity-60 transition-opacity duration-500" />
+                  <div className="relative w-12 h-12 rounded-full bg-gradient-to-br from-scanvault-red to-red-700 flex items-center justify-center z-10 group-hover:scale-110 transition-transform duration-500">
+                    <span className="text-white font-bold text-sm">{p.step}</span>
+                  </div>
                 </div>
-                <h3 className="font-semibold text-scanvault-black mb-2">Consultation</h3>
-                <p className="text-gray-600 text-sm">
-                  We assess your needs and design a tailored solution.
-                </p>
+                <h3 className="text-lg font-bold text-white mb-2 group-hover:text-scanvault-red transition-colors duration-300">{p.title}</h3>
+                <p className="text-gray-400 text-sm leading-relaxed max-w-[220px] mx-auto">{p.desc}</p>
               </div>
-              <div>
-                <div className="bg-scanvault-red text-white rounded-full w-16 h-16 flex items-center justify-center text-2xl font-bold mx-auto mb-4">
-                  2
-                </div>
-                <h3 className="font-semibold text-scanvault-black mb-2">Digitalisation</h3>
-                <p className="text-gray-600 text-sm">
-                  Secure scanning and processing of your documents.
-                </p>
-              </div>
-              <div>
-                <div className="bg-scanvault-red text-white rounded-full w-16 h-16 flex items-center justify-center text-2xl font-bold mx-auto mb-4">
-                  3
-                </div>
-                <h3 className="font-semibold text-scanvault-black mb-2">Organisation</h3>
-                <p className="text-gray-600 text-sm">
-                  Intelligent categorisation and workflow setup.
-                </p>
-              </div>
-              <div>
-                <div className="bg-scanvault-red text-white rounded-full w-16 h-16 flex items-center justify-center text-2xl font-bold mx-auto mb-4">
-                  4
-                </div>
-                <h3 className="font-semibold text-scanvault-black mb-2">Delivery</h3>
-                <p className="text-gray-600 text-sm">
-                  Access your digital archive through our secure portal.
-                </p>
-              </div>
-            </div>
+            ))}
+          </div>
+
+          <div className="text-center mt-14">
+            <Link
+              href="/quote"
+              className="inline-flex items-center gap-2 rounded-full bg-scanvault-red hover:bg-red-700 text-white font-semibold px-8 py-4 text-lg transition-all duration-300 hover:scale-105 shadow-lg shadow-red-900/40"
+            >
+              Get a free quote <ArrowRight className="h-5 w-5" />
+            </Link>
           </div>
         </div>
       </section>
