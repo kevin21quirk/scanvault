@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Mail, Phone, Linkedin, ArrowRight } from "lucide-react";
 import { StatusModal } from "@/components/status-modal";
+import { Reveal } from "@/components/reveal";
 import Link from "next/link";
 
 const inputCls =
@@ -45,7 +46,7 @@ export default function Contact() {
       <StatusModal status={status === "sending" ? null : status === "idle" ? null : status} type="contact" onClose={handleModalClose} />
 
       {/* ── Hero ── */}
-      <section className="relative min-h-[440px] flex items-center overflow-hidden">
+      <section className="relative min-h-[70vh] flex items-end overflow-hidden">
         <div className="absolute inset-0 overflow-hidden">
           <img
             src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1600&auto=format&fit=crop&q=80"
@@ -53,31 +54,33 @@ export default function Contact() {
             className="animate-kenburns w-full h-full object-cover"
           />
         </div>
-        <div className="absolute inset-0" style={{ background: "linear-gradient(to bottom, rgba(5,6,11,0.82) 0%, rgba(5,6,11,0.55) 45%, rgba(5,6,11,0.95) 100%)" }} />
-        <div className="absolute inset-0" style={{ background: "radial-gradient(ellipse at 30% 40%, rgba(220,38,38,0.18), transparent 60%)" }} />
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            backgroundImage:
-              "linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px)",
-            backgroundSize: "56px 56px",
-          }}
-        />
+        <div className="absolute inset-0" style={{ background: "linear-gradient(to bottom, rgba(5,6,11,0.55) 0%, rgba(5,6,11,0.25) 40%, rgba(5,6,11,0.92) 100%)" }} />
         <div
           className="animate-scan-vertical absolute left-0 right-0 h-px z-10 pointer-events-none"
           style={{ background: "linear-gradient(to right, transparent 5%, rgba(220,38,38,0.6) 50%, transparent 95%)" }}
         />
 
-        <div className="container mx-auto px-4 relative z-10 py-20 text-center">
-          <p className="text-sm font-semibold uppercase text-scanvault-red mb-5" style={{ letterSpacing: "0.3em", animation: "film-caption 0.7s ease both", textShadow: "0 2px 12px rgba(0,0,0,0.8)" }}>
-            Contact Us
-          </p>
-          <h1 className="text-4xl md:text-6xl font-bold text-white mb-5" style={{ animation: "film-caption 0.7s ease 0.1s both", textShadow: "0 4px 24px rgba(0,0,0,0.8)" }}>
-            Let&apos;s talk about your archive
-          </h1>
-          <p className="text-lg md:text-xl text-gray-200 max-w-2xl mx-auto" style={{ animation: "film-caption 0.7s ease 0.2s both", textShadow: "0 2px 12px rgba(0,0,0,0.8)" }}>
-            Get in touch with our team. We&apos;re here to help with all your document management needs.
-          </p>
+        <div className="container mx-auto px-4 relative z-10 pb-14 w-full">
+          <div className="max-w-5xl">
+            <Reveal y={20}>
+              <div className="flex items-center gap-4 mb-6">
+                <span className="w-10 h-px bg-scanvault-red" />
+                <p className="text-sm font-semibold uppercase text-scanvault-red" style={{ letterSpacing: "0.3em" }}>
+                  Contact Us
+                </p>
+              </div>
+            </Reveal>
+            <Reveal delay={120} y={30}>
+              <h1 className="text-5xl md:text-7xl font-bold text-white leading-[0.95] tracking-tight mb-5" style={{ textShadow: "0 4px 30px rgba(0,0,0,0.7)" }}>
+                Let&apos;s talk about your archive
+              </h1>
+            </Reveal>
+            <Reveal delay={240} y={24}>
+              <p className="text-lg md:text-2xl text-gray-300 max-w-2xl leading-relaxed" style={{ textShadow: "0 2px 12px rgba(0,0,0,0.8)" }}>
+                We&apos;re here to help with all your document management needs.
+              </p>
+            </Reveal>
+          </div>
         </div>
       </section>
 
